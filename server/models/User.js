@@ -46,6 +46,14 @@ const UserSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  monitoringConsent: {
+    type: Boolean,
+    default: true,
+  },
+  consentUpdatedAt: {
+    type: Date,
+    default: Date.now,
+  },
   lastConsentDate: {
     type: Date,
   },
