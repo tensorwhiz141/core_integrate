@@ -172,14 +172,25 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 require("dotenv").config();
 
 // Validate environment variables
-if (!process.env.GEMINI_API_KEY) {
-  console.error("Error: GEMINI_API_KEY is not defined in environment variables.");
-  throw new Error("GEMINI_API_KEY is required");
-}
+// if (!process.env.GEMINI_API_KEY) {
+//   console.error("Error: GEMINI_API_KEY is not defined in environment variables.");
+//   throw new Error("GEMINI_API_KEY is required");
+// }
 
 // Initialize Gemini AI client
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+// const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+// const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+
+// Mock model for development without GEMINI_API_KEY
+const model = {
+  generateContent: async (prompt) => {
+    return {
+      response: {
+        text: () => '{"title": "Mock Insight", "description": "This is a mock AI response for development purposes.", "impact": "Medium", "category": "Workflow"}'
+      }
+    };
+  }
+};
 
 // Utility function to clean AI response
 const cleanAIResponse = (text) => {

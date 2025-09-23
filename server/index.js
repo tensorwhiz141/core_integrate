@@ -154,6 +154,7 @@ const alertRoutes = require('./routes/alerts'); // Alert routes
 const emsRoutes = require('./routes/ems'); // EMS Agent routes
 const feedbackRoutes = require('./routes/feedback'); // Feedback routes
 const listAgentsRoutes = require('./routes/list-agents'); // List agents routes
+const composeRoute = require('./routes/compose'); // NLP Composer route
 // const aiRoutePy = require('./routes/aiRoutePy')
 // Create Express app
 const app = express();
@@ -322,6 +323,7 @@ app.use('/api/alerts', alertRoutes);
 app.use('/api/ems', emsRoutes);
 app.use('/api/feedback', feedbackRoutes);
 app.use('/api/list-agents', listAgentsRoutes);
+app.use('/api', composeRoute);
 
 // app.use('/api/new/ai',aiRoutePy)
 

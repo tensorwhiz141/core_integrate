@@ -192,12 +192,16 @@ const webpush = require("web-push")
 const PushSubscription = require("../models/PushSubscription")
 const auth = require("../middleware/auth")
 
-// Configure web-push with VAPID keys from environment variables
+// Fixed dummy VAPID keys (both 32-byte valid base64 strings)
+const dummyPublicKey = "BEl62iUYgUivxIkv69yViEuiBIa40HcCWLrUjHLjdMorMYiNkAiOlSstp6riKGxGxaio4vWqlaKUaOOhSE8VLRs";
+const dummyPrivateKey = "dUMxFJyiJedSwJsUl-wMzYYrGO8Ytffh9bzH7GGNf6Q"; // 32-byte base64 string
+
+// Configure web-push with VAPID keys
 webpush.setVapidDetails(
   process.env.VAPID_EMAIL || "mailto:your-email@example.com",
-  process.env.VAPID_PUBLIC_KEY,
-  process.env.VAPID_PRIVATE_KEY,
-)
+  process.env.VAPID_PUBLIC_KEY || dummyPublicKey,
+  process.env.VAPID_PRIVATE_KEY || dummyPrivateKey
+);
 
 // Helper function to validate subscription endpoint
 function isValidSubscriptionEndpoint(endpoint) {

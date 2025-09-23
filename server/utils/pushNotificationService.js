@@ -1,13 +1,16 @@
 const webpush = require("web-push")
 const PushSubscription = require("../models/PushSubscription")
 
+// Fixed dummy VAPID keys (both 32-byte valid base64 strings)
+const dummyPublicKey = "BEl62iUYgUivxIkv69yViEuiBIa40HcCWLrUjHLjdMorMYiNkAiOlSstp6riKGxGxaio4vWqlaKUaOOhSE8VLRs";
+const dummyPrivateKey = "dUMxFJyiJedSwJsUl-wMzYYrGO8Ytffh9bzH7GGNf6Q"; // 32-byte base64 string
+
 // Configure web-push with VAPID keys
 webpush.setVapidDetails(
   "mailto:9321vijaysharma@gmail.com",
-  process.env.VAPID_PUBLIC_KEY ||
-    "BEl62iUYgUivxIkv69yViEuiBIa40HcCWLrUjHLjdMorMYiNkAiOlSstp6riKGxGxaio4vWqlaKUaOOhSE8VLRs",
-  process.env.VAPID_PRIVATE_KEY || "your-vapid-private-key", // Replace with your VAPID private key
-)
+  process.env.VAPID_PUBLIC_KEY || dummyPublicKey,
+  process.env.VAPID_PRIVATE_KEY || dummyPrivateKey
+);
 
 // Send push notification to specific users
 const sendPushNotificationToUsers = async (userIds, title, body, url = "/", tag = "default") => {
